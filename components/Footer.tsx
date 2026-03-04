@@ -1,4 +1,4 @@
-const footerLinks = {
+﻿const footerLinks = {
   Product: [
     { label: "Features", href: "#features" },
     { label: "Pricing", href: "#pricing" },
@@ -20,38 +20,30 @@ const footerLinks = {
 
 export default function Footer() {
   return (
-    <footer className="border-t border-border/30 pt-14 pb-10">
+    <footer className="border-t border-border/35 pt-14 pb-10">
       <div className="container-main">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-10 mb-14">
-          {/* Brand */}
+        <div className="mb-14 grid grid-cols-2 gap-10 md:grid-cols-4">
           <div className="col-span-2 md:col-span-1">
-            <div className="flex items-center gap-2.5 mb-4">
-              <div className="w-8 h-8 rounded-lg bg-gold/10 border border-gold/20
-                            flex items-center justify-center">
-                <span className="text-gold font-serif font-bold text-xs">LR</span>
+            <div className="mb-4 flex items-center gap-2.5">
+              <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-gold/25 bg-gold/10">
+                <span className="font-serif text-xs font-bold text-gold">LR</span>
               </div>
-              <span className="font-medium text-[15px] tracking-tight text-primary">
+              <span className="text-[15px] font-medium tracking-tight text-primary">
                 Lowkey<span className="text-gold">-Reach</span>
               </span>
             </div>
-            <p className="text-sm text-muted leading-relaxed max-w-[240px]">
-              AI-powered outreach that sounds like you, scales like software.
+            <p className="max-w-[240px] text-sm leading-relaxed text-muted">
+              Thoughtful outbound that sounds human, scales cleanly, and protects trust.
             </p>
           </div>
 
-          {/* Link columns */}
           {Object.entries(footerLinks).map(([category, links]) => (
             <div key={category}>
-              <h4 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted mb-5">
-                {category}
-              </h4>
+              <h4 className="mb-5 text-[11px] font-semibold uppercase tracking-[0.2em] text-muted">{category}</h4>
               <ul className="space-y-3">
                 {links.map((link) => (
                   <li key={link.label}>
-                    <a
-                      href={link.href}
-                      className="text-sm text-secondary hover:text-gold transition-colors duration-200"
-                    >
+                    <a href={link.href} className="text-sm text-secondary transition-colors duration-200 hover:text-gold">
                       {link.label}
                     </a>
                   </li>
@@ -61,18 +53,13 @@ export default function Footer() {
           ))}
         </div>
 
-        {/* Bottom bar */}
-        <div className="border-t border-border/30 pt-7 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-[11px] text-muted tracking-wide">
+        <div className="flex flex-col items-center justify-between gap-4 border-t border-border/30 pt-7 md:flex-row">
+          <p className="text-[11px] tracking-wide text-muted">
             &copy; {new Date().getFullYear()} Lowkey-Reach. All rights reserved.
           </p>
           <div className="flex gap-6">
             {["Twitter", "LinkedIn", "GitHub"].map((social) => (
-              <a
-                key={social}
-                href="#"
-                className="text-[11px] text-muted hover:text-gold transition-colors duration-200 tracking-wide"
-              >
+              <a key={social} href="#" className="text-[11px] tracking-wide text-muted transition-colors duration-200 hover:text-gold">
                 {social}
               </a>
             ))}

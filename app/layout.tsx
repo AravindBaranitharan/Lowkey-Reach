@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import { Cormorant_Garamond, Manrope } from "next/font/google";
 import "./globals.css";
 
@@ -16,13 +16,13 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: "Lowkey-Reach — Outreach That Doesn't Feel Like Outreach",
+  title: "Lowkey-Reach - Outreach That Does Not Feel Like Outreach",
   description:
-    "Lowkey-Reach helps creators, founders, and small teams send personalized outreach at scale — without the spam. AI-powered lead gen that actually converts.",
+    "Lowkey-Reach helps creators, founders, and lean teams run personalized outreach at scale without spammy messaging.",
   openGraph: {
-    title: "Lowkey-Reach — Outreach That Doesn't Feel Like Outreach",
+    title: "Lowkey-Reach - Outreach That Does Not Feel Like Outreach",
     description:
-      "AI-powered outreach for creators, founders, and small teams. Personalized at scale.",
+      "AI-powered outreach for creators, founders, and small teams with real personalization.",
     type: "website",
   },
 };

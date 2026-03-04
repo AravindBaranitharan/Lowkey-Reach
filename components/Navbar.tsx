@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -8,7 +8,7 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
+    const onScroll = () => setScrolled(window.scrollY > 24);
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
@@ -22,67 +22,60 @@ export default function Navbar() {
 
   return (
     <>
-      {/* Announcement bar */}
-      <div className="bg-surface1 border-b border-border/50 text-center text-sm py-2.5 px-4">
-        <span className="text-secondary text-xs tracking-wide">Early access is live</span>
-        <span className="text-border mx-2">—</span>
+      <div className="border-b border-border/50 bg-gradient-to-r from-surface2/95 via-surface1/95 to-surface2/95 text-center px-4 py-2.5">
+        <span className="text-secondary text-[11px] uppercase tracking-[0.18em]">Private beta is live</span>
+        <span className="text-border mx-2">-</span>
         <a
           href="#pricing"
-          className="text-gold text-xs font-medium hover:text-gold-dim transition-colors tracking-wide"
+          className="text-gold text-[11px] font-semibold uppercase tracking-[0.16em] hover:text-[#dfc294] transition-colors"
         >
-          Lock in beta pricing &rarr;
+          Grab beta pricing
         </a>
       </div>
 
-      {/* Sticky nav */}
       <nav
-        className={`sticky top-0 z-50 transition-all duration-500 h-[80px] flex items-center ${
+        className={`sticky top-0 z-50 h-[84px] transition-all duration-500 ${
           scrolled
-            ? "bg-surface1/95 backdrop-blur-xl border-b border-border/40"
+            ? "bg-surface1/90 backdrop-blur-2xl border-b border-border/50"
             : "bg-transparent"
         }`}
       >
-        <div className="container-main w-full flex items-center justify-between">
-          {/* Logo */}
-          <a href="#" className="flex items-center gap-2.5 group">
-            <div className="w-9 h-9 rounded-lg bg-gold/10 border border-gold/20 flex items-center justify-center group-hover:bg-gold/15 transition-colors">
+        <div className="container-main h-full flex items-center justify-between gap-4">
+          <a href="#" className="flex items-center gap-3 group">
+            <div className="w-10 h-10 rounded-xl bg-gold/10 border border-gold/25 flex items-center justify-center group-hover:bg-gold/15 transition-colors">
               <span className="text-gold font-serif font-bold text-sm">LR</span>
             </div>
-            <span className="font-medium text-[15px] tracking-tight text-primary">
+            <span className="font-medium text-[16px] tracking-tight text-primary">
               Lowkey<span className="text-gold">-Reach</span>
             </span>
           </a>
 
-          {/* Desktop links */}
-          <div className="hidden md:flex items-center gap-8">
+          <div className="hidden md:flex items-center gap-9">
             {navLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                className="text-[13px] text-secondary hover:text-primary transition-colors tracking-wide uppercase"
+                className="text-[12px] uppercase tracking-[0.14em] text-secondary hover:text-primary transition-colors"
               >
                 {link.label}
               </a>
             ))}
           </div>
 
-          {/* CTA */}
-          <div className="hidden md:flex items-center gap-3">
+          <div className="hidden md:flex items-center">
             <a
               href="#pricing"
-              className="h-[48px] px-7 bg-gold/10 text-gold text-[13px] font-semibold rounded-full
-                         border border-gold/20 hover:bg-gold/15 hover:border-gold/30
-                         transition-all duration-300 flex items-center tracking-wide"
+              className="h-[52px] px-8 bg-gold text-bg text-[13px] font-semibold rounded-full hover:bg-gold-dim transition-all duration-300 tracking-[0.06em] uppercase flex items-center"
             >
               Get Early Access
             </a>
           </div>
 
-          {/* Mobile hamburger */}
           <button
             className="md:hidden flex flex-col gap-[5px] p-2"
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label="Toggle menu"
+            aria-expanded={mobileOpen}
           >
             <span
               className={`block w-5 h-[1.5px] bg-primary transition-all duration-300 ${
@@ -102,7 +95,6 @@ export default function Navbar() {
           </button>
         </div>
 
-        {/* Mobile menu */}
         <AnimatePresence>
           {mobileOpen && (
             <motion.div
@@ -110,14 +102,14 @@ export default function Navbar() {
               animate={{ height: "auto", opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
               transition={{ duration: 0.3, ease: [0.4, 0, 0.2, 1] }}
-              className="absolute top-full left-0 right-0 md:hidden overflow-hidden bg-surface1 border-b border-border/40"
+              className="absolute top-full left-0 right-0 md:hidden overflow-hidden bg-surface1 border-b border-border/50"
             >
-              <div className="flex flex-col gap-1 px-5 py-5">
+              <div className="container-main py-5 flex flex-col gap-1">
                 {navLinks.map((link) => (
                   <a
                     key={link.href}
                     href={link.href}
-                    className="text-[13px] text-secondary hover:text-primary transition-colors py-3 tracking-wide uppercase"
+                    className="text-[12px] uppercase tracking-[0.14em] text-secondary hover:text-primary py-3 transition-colors"
                     onClick={() => setMobileOpen(false)}
                   >
                     {link.label}
@@ -125,8 +117,7 @@ export default function Navbar() {
                 ))}
                 <a
                   href="#pricing"
-                  className="mt-3 h-[48px] bg-gold/10 text-gold text-[13px] font-semibold rounded-full
-                             border border-gold/20 flex items-center justify-center tracking-wide"
+                  className="mt-3 h-[50px] bg-gold text-bg text-[13px] uppercase tracking-[0.08em] font-semibold rounded-full flex items-center justify-center"
                   onClick={() => setMobileOpen(false)}
                 >
                   Get Early Access

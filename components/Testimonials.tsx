@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { motion } from "framer-motion";
 
@@ -11,42 +11,34 @@ export default function Testimonials() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.5 }}
-          className="text-center mb-14"
+          className="mb-12 text-center md:mb-14"
         >
-          <p className="text-[11px] text-gold uppercase tracking-[0.2em] mb-4 font-medium">
-            Proof
-          </p>
-          <h2 className="text-section font-serif font-semibold text-primary">
-            Don&apos;t take our word for it
-          </h2>
+          <p className="mb-4 text-[11px] font-medium uppercase tracking-[0.2em] text-gold">Proof</p>
+          <h2 className="font-serif text-section font-semibold text-primary">Results with receipts.</h2>
         </motion.div>
 
-        <div className="grid md:grid-cols-5 gap-6 max-w-[1100px] mx-auto">
-          {/* Large testimonial — 3 cols */}
-          <motion.div
+        <div className="mx-auto grid max-w-[1100px] gap-6 md:grid-cols-5">
+          <motion.article
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-50px" }}
             transition={{ duration: 0.5 }}
-            className="md:col-span-3 rounded-card bg-surface1 border border-border/50 p-8 md:p-10 flex flex-col justify-between"
+            className="md:col-span-3 flex flex-col justify-between rounded-card border border-border/55 bg-surface1 p-8 md:p-10"
           >
             <div>
-              <div className="flex gap-1 mb-6">
+              <div className="mb-6 flex gap-1">
                 {[...Array(5)].map((_, i) => (
-                  <span key={i} className="text-gold text-sm">&#9733;</span>
+                  <span key={i} className="text-sm text-gold">
+                    *
+                  </span>
                 ))}
               </div>
-              <blockquote className="text-[22px] md:text-[26px] font-serif leading-[1.4] text-primary mb-8">
-                &ldquo;We switched from Instantly and our reply rate went from 4% to 31%
-                in the first week. The AI personalization is genuinely scary good —
-                our leads think we spent{" "}
-                <span className="text-gradient-gold italic">twenty minutes</span>{" "}
-                researching each one.&rdquo;
+              <blockquote className="mb-8 font-serif text-[24px] leading-[1.38] text-primary md:text-[30px]">
+                "We switched from generic outbound tools and moved from 4% to 31% reply rate in the first week. Prospects assumed each note was hand-written."
               </blockquote>
             </div>
-            <div className="flex items-center gap-4 pt-6 border-t border-border/30">
-              <div className="w-11 h-11 rounded-full bg-gold/10 border border-gold/20
-                            flex items-center justify-center text-gold font-serif font-bold text-sm">
+            <div className="flex items-center gap-4 border-t border-border/35 pt-6">
+              <div className="flex h-11 w-11 items-center justify-center rounded-full border border-gold/25 bg-gold/10 font-serif text-sm font-bold text-gold">
                 PS
               </div>
               <div>
@@ -54,42 +46,35 @@ export default function Testimonials() {
                 <div className="text-xs text-muted">Head of Growth, NovaPulse</div>
               </div>
             </div>
-          </motion.div>
+          </motion.article>
 
-          {/* Case study card — 2 cols */}
-          <motion.div
+          <motion.article
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-50px" }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="md:col-span-2 rounded-card bg-surface1 border border-gold/15 p-8 md:p-10 glow-gold"
+            className="glow-gold md:col-span-2 rounded-card border border-gold/18 bg-surface1 p-8 md:p-10"
           >
-            <p className="text-[11px] text-gold font-medium uppercase tracking-[0.2em] mb-3">
-              Case Study
-            </p>
-            <h3 className="text-lg font-semibold text-primary mb-2">TechFlow</h3>
+            <p className="mb-3 text-[11px] font-medium uppercase tracking-[0.2em] text-gold">Case Study</p>
+            <h3 className="mb-2 text-lg font-semibold text-primary">TechFlow</h3>
             <div className="mb-8">
-              <span className="text-[52px] md:text-[60px] font-serif font-bold text-gradient-gold leading-none">
-                412%
-              </span>
-              <p className="text-sm text-secondary mt-2">increase in booked meetings</p>
+              <span className="text-gradient-gold font-serif text-[56px] font-bold leading-none md:text-[64px]">412%</span>
+              <p className="mt-2 text-sm text-secondary">Increase in booked meetings</p>
             </div>
-            <div className="grid grid-cols-2 gap-y-5 gap-x-4">
+            <div className="grid grid-cols-2 gap-x-4 gap-y-5">
               {[
                 { label: "Industry", value: "B2B SaaS" },
-                { label: "Team size", value: "3 SDRs" },
-                { label: "Time to result", value: "2 weeks" },
-                { label: "Messages sent", value: "2,400" },
+                { label: "Team", value: "3 SDRs" },
+                { label: "Time", value: "2 weeks" },
+                { label: "Volume", value: "2,400 sent" },
               ].map((detail) => (
                 <div key={detail.label}>
-                  <div className="text-[11px] text-muted uppercase tracking-wider mb-1">
-                    {detail.label}
-                  </div>
+                  <div className="mb-1 text-[11px] uppercase tracking-[0.12em] text-muted">{detail.label}</div>
                   <div className="text-sm font-medium text-primary">{detail.value}</div>
                 </div>
               ))}
             </div>
-          </motion.div>
+          </motion.article>
         </div>
       </div>
     </section>

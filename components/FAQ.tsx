@@ -1,48 +1,32 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
 const faqs = [
   {
-    q: "How is this different from Instantly, Lemlist, or Smartlead?",
-    a: "Those tools help you send emails at scale. We help you write emails that actually get replies. Lowkey-Reach researches each lead individually and crafts hyper-personalized messages — not just mail-merge templates with {firstName} tags.",
+    q: "How is this different from bulk outbound tools?",
+    a: "Bulk tools optimize send volume. Lowkey-Reach optimizes message quality using lead-level context and tone controls before each send.",
   },
   {
-    q: "Will recipients know it's AI-generated?",
-    a: "No. Our AI is trained to match your voice and style. It references specific details about each lead (their recent posts, company news, mutual connections) that make every message feel hand-written.",
+    q: "Will messages look AI-generated?",
+    a: "No. You define tone and phrasing guardrails so drafts match your writing style and avoid robotic patterns.",
   },
   {
-    q: "What data sources does the AI use for personalization?",
-    a: "LinkedIn profiles, Twitter/X activity, blog posts, company news, funding announcements, podcast appearances, and more. We pull from public sources to find genuine conversation starters.",
+    q: "Can we review drafts before sending?",
+    a: "Yes. Teams can manually review every message or enable auto-send only after confidence is established.",
   },
   {
-    q: "Can I edit messages before they go out?",
-    a: "Absolutely. You can review and edit every message, set up approval workflows, or let the AI send automatically once you're confident in the quality. Most users review for the first few days then switch to auto.",
+    q: "How quickly can we launch?",
+    a: "Most teams go live in 60 to 90 minutes including voice setup, list import, and sequence checks.",
   },
   {
-    q: "What about email deliverability?",
-    a: "We include built-in domain warm-up, SPF/DKIM verification, spam score checking, and smart sending limits. Your emails land in the primary inbox, not spam.",
+    q: "What about deliverability safeguards?",
+    a: "Campaign pacing, stop rules, and quality checks are built in to reduce spam-like patterns and protect sender reputation.",
   },
   {
-    q: "How long until I see results?",
-    a: "Most users see their first replies within 24-48 hours of launching their first campaign. Meaningful pipeline impact typically shows within the first 2 weeks.",
-  },
-  {
-    q: "Is there a free trial?",
-    a: "Yes — 14 days, no credit card required. You get full access to all features during the trial so you can see real results before committing.",
-  },
-  {
-    q: "What CRMs do you integrate with?",
-    a: "HubSpot, Salesforce, Pipedrive, and Apollo out of the box. We also support Zapier and have an API for custom integrations. CSV import/export works with everything else.",
-  },
-  {
-    q: "Can I use this for LinkedIn outreach too?",
-    a: "Currently we focus on email outreach with LinkedIn data for research. Native LinkedIn messaging is on our roadmap for Q2 2026.",
-  },
-  {
-    q: "What happens if I go over my message limit?",
-    a: "We'll notify you at 80% usage. You can upgrade anytime or wait for your limit to reset at the start of your billing cycle. We never charge overage fees.",
+    q: "Is there a trial?",
+    a: "Yes. You get 14 days of full access with no credit card required.",
   },
 ];
 
@@ -57,18 +41,13 @@ export default function FAQ() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.5 }}
-          className="text-center mb-14"
+          className="mb-12 text-center md:mb-14"
         >
-          <p className="text-[11px] text-gold uppercase tracking-[0.2em] mb-4 font-medium">
-            FAQ
-          </p>
-          <h2 className="text-section font-serif font-semibold text-primary">
-            Questions?{" "}
-            <span className="italic text-gradient-gold">Answers.</span>
-          </h2>
+          <p className="mb-4 text-[11px] font-medium uppercase tracking-[0.2em] text-gold">FAQ</p>
+          <h2 className="font-serif text-section font-semibold text-primary">Clear answers before you commit.</h2>
         </motion.div>
 
-        <div className="max-w-[680px] mx-auto">
+        <div className="mx-auto max-w-[760px] rounded-card border border-border/45 bg-surface1/70 px-6 md:px-8">
           {faqs.map((faq, i) => (
             <motion.div
               key={i}
@@ -76,20 +55,19 @@ export default function FAQ() {
               whileInView={{ opacity: 1 }}
               viewport={{ once: true, margin: "-20px" }}
               transition={{ duration: 0.3, delay: i * 0.02 }}
-              className="border-b border-border/40"
+              className="border-b border-border/35 last:border-b-0"
             >
               <button
                 onClick={() => setOpenIndex(openIndex === i ? null : i)}
-                className="w-full flex items-start justify-between gap-4 py-6 text-left group"
+                className="group flex w-full items-start justify-between gap-4 py-6 text-left"
               >
-                <span className="text-[15px] font-medium text-primary leading-relaxed
-                               group-hover:text-gold transition-colors duration-200">
+                <span className="text-[15px] font-medium leading-relaxed text-primary transition-colors duration-200 group-hover:text-gold">
                   {faq.q}
                 </span>
                 <span
-                  className={`flex-shrink-0 w-6 h-6 rounded-md bg-surface2 border border-border/50
-                             flex items-center justify-center text-muted text-xs transition-all duration-300
-                             ${openIndex === i ? "rotate-45 bg-gold/10 border-gold/20 text-gold" : ""}`}
+                  className={`flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-md border border-border/55 bg-surface2 text-xs text-muted transition-all duration-300 ${
+                    openIndex === i ? "rotate-45 border-gold/25 bg-gold/10 text-gold" : ""
+                  }`}
                 >
                   +
                 </span>
@@ -103,9 +81,7 @@ export default function FAQ() {
                     transition={{ duration: 0.25 }}
                     className="overflow-hidden"
                   >
-                    <p className="pb-6 text-sm text-secondary leading-relaxed max-w-prose">
-                      {faq.a}
-                    </p>
+                    <p className="max-w-prose pb-6 text-sm leading-relaxed text-secondary">{faq.a}</p>
                   </motion.div>
                 )}
               </AnimatePresence>

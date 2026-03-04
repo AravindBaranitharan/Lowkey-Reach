@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { motion } from "framer-motion";
 
@@ -13,27 +13,24 @@ const fadeUp = {
 
 export default function Hero() {
   return (
-    <section className="relative min-h-[78vh] flex items-center overflow-hidden">
-      {/* Background radial glow */}
+    <section className="relative min-h-[82vh] flex items-center overflow-hidden">
       <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[600px] bg-gold/[0.03] rounded-full blur-[120px]" />
+        <div className="absolute left-1/2 top-[46%] h-[680px] w-[980px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gold/[0.04] blur-[120px]" />
       </div>
 
-      <div className="container-main w-full py-16 md:py-20">
-        <div className="grid md:grid-cols-[56%_44%] gap-10 md:gap-12 items-start">
-          {/* Copy — left */}
-          <div className="pt-4 md:pt-8">
+      <div className="container-main w-full py-14 md:py-20 lg:py-24">
+        <div className="grid items-start gap-10 md:grid-cols-[57%_43%] md:gap-12 lg:gap-14">
+          <div className="pt-3 md:pt-7">
             <motion.div
               custom={0}
               variants={fadeUp}
               initial="hidden"
               animate="visible"
-              className="inline-flex items-center gap-2.5 px-4 py-2 bg-surface2 border border-border/60
-                         rounded-full mb-8"
+              className="mb-8 inline-flex items-center gap-2.5 rounded-full border border-gold/20 bg-surface2 px-4 py-2"
             >
-              <span className="w-1.5 h-1.5 rounded-full bg-gold animate-pulse-slow" />
-              <span className="text-xs text-secondary tracking-widest uppercase">
-                Beta — Now Accepting Early Users
+              <span className="h-1.5 w-1.5 rounded-full bg-gold animate-pulse-slow" />
+              <span className="text-[11px] uppercase tracking-[0.16em] text-secondary">
+                Beta - now accepting early users
               </span>
             </motion.div>
 
@@ -42,11 +39,12 @@ export default function Hero() {
               variants={fadeUp}
               initial="hidden"
               animate="visible"
-              className="text-hero font-serif font-semibold text-primary mb-7 max-w-[14ch]"
+              className="mb-7 max-w-[13ch] font-serif text-hero font-semibold text-primary"
             >
-              Outreach that{" "}
-              <span className="text-gradient-gold italic">doesn&apos;t</span>{" "}
-              feel like outreach
+              Outreach with a
+              <span className="ml-2 text-gradient-gold italic">classic soul.</span>
+              <br />
+              Built for modern reply rates.
             </motion.h1>
 
             <motion.p
@@ -54,11 +52,10 @@ export default function Hero() {
               variants={fadeUp}
               initial="hidden"
               animate="visible"
-              className="text-body-lg text-secondary leading-relaxed mb-9 max-w-prose"
+              className="mb-10 max-w-prose text-body-lg leading-relaxed text-secondary"
             >
-              Lowkey-Reach crafts hyper-personalized messages your leads actually
-              want to read. <span className="highlight-gold">3&times; more replies</span>,
-              zero spam vibes.
+              Lowkey-Reach crafts context-rich outbound messages that sound handcrafted, then runs
+              measured follow-ups that feel human. <span className="highlight-gold">Higher replies.</span> No spam tone.
             </motion.p>
 
             <motion.div
@@ -70,19 +67,16 @@ export default function Hero() {
             >
               <a
                 href="#pricing"
-                className="h-[52px] px-8 bg-gold text-bg text-[14px] font-semibold rounded-full
-                           hover:bg-gold-dim transition-all duration-300 flex items-center gap-2.5 tracking-wide"
+                className="flex h-[52px] items-center gap-2.5 rounded-full bg-gold px-8 text-[13px] font-semibold uppercase tracking-[0.08em] text-bg transition-all duration-300 hover:bg-gold-dim"
               >
                 Start Free Trial
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
                 </svg>
               </a>
               <a
                 href="#how-it-works"
-                className="h-[48px] px-7 border border-border hover:border-secondary/30 text-secondary
-                           hover:text-primary text-[14px] font-medium rounded-full transition-all duration-300
-                           flex items-center tracking-wide"
+                className="flex h-[48px] items-center rounded-full border border-border px-7 text-[13px] font-medium uppercase tracking-[0.08em] text-secondary transition-all duration-300 hover:border-secondary/40 hover:text-primary"
               >
                 See How It Works
               </a>
@@ -93,82 +87,68 @@ export default function Hero() {
               variants={fadeUp}
               initial="hidden"
               animate="visible"
-              className="mt-6 text-xs text-muted tracking-wide"
+              className="mt-6 text-xs tracking-wide text-muted"
             >
-              No credit card required &middot; 14-day free trial &middot; Cancel anytime
+              No credit card required. 14-day trial. Cancel anytime.
             </motion.p>
           </div>
 
-          {/* Mock card — right */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.35, ease: [0.25, 0.1, 0.25, 1] }}
-            className="relative pt-4 md:pt-8"
+            className="relative pt-2 md:pt-7"
           >
-            {/* Glow behind card */}
-            <div className="absolute inset-0 glow-radial scale-150 pointer-events-none" />
+            <div className="pointer-events-none absolute inset-0 scale-[1.2] glow-radial" />
 
-            <div className="relative rounded-card bg-surface1 border border-border/60 shadow-luxury-lg overflow-hidden">
-              {/* Browser chrome */}
-              <div className="flex items-center gap-2 px-5 py-3.5 bg-surface2/50 border-b border-border/40">
+            <div className="relative ml-auto w-full max-w-[560px] overflow-hidden rounded-card border border-border/70 bg-surface1 shadow-luxury-lg">
+              <div className="flex items-center gap-2 border-b border-border/40 bg-surface2/60 px-5 py-4">
                 <div className="flex gap-1.5">
-                  <div className="w-2.5 h-2.5 rounded-full bg-[#FF5F57]/50" />
-                  <div className="w-2.5 h-2.5 rounded-full bg-[#FEBC2E]/50" />
-                  <div className="w-2.5 h-2.5 rounded-full bg-[#28C840]/50" />
+                  <div className="h-2.5 w-2.5 rounded-full bg-[#FF5F57]/55" />
+                  <div className="h-2.5 w-2.5 rounded-full bg-[#FEBC2E]/55" />
+                  <div className="h-2.5 w-2.5 rounded-full bg-[#28C840]/55" />
                 </div>
-                <div className="flex-1 mx-6">
-                  <div className="h-5 bg-border/30 rounded max-w-[180px] mx-auto" />
-                </div>
+                <p className="ml-3 text-xs uppercase tracking-[0.13em] text-muted">Campaign Console</p>
+                <span className="ml-auto rounded-full border border-gold/25 bg-gold/10 px-3 py-1 text-[10px] uppercase tracking-[0.12em] text-gold">
+                  98% tone match
+                </span>
               </div>
 
-              {/* Mock UI */}
-              <div className="p-6 space-y-5">
-                {/* Message compose */}
+              <div className="space-y-5 p-6 md:p-7">
                 <div className="space-y-3">
                   <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-full bg-gold/10 border border-gold/20 flex items-center justify-center">
-                      <span className="text-gold text-xs font-serif font-bold">AI</span>
+                    <div className="flex h-9 w-9 items-center justify-center rounded-full border border-gold/20 bg-gold/10">
+                      <span className="font-serif text-xs font-bold text-gold">AI</span>
                     </div>
                     <div className="flex-1">
                       <div className="text-sm font-medium text-primary">Draft Message</div>
                       <div className="text-xs text-muted">Personalized for Sarah Chen</div>
                     </div>
-                    <div className="px-3 py-1 bg-gold/10 border border-gold/15 rounded-full text-xs font-medium text-gold">
-                      98% match
-                    </div>
                   </div>
 
-                  <div className="bg-surface2/80 rounded-2xl p-4 text-sm text-secondary leading-relaxed border border-border/30">
-                    <p>Hey Sarah — loved your thread on community-led growth at Series A startups. We&apos;re building something adjacent and I think you&apos;d dig it...</p>
+                  <div className="rounded-2xl border border-border/35 bg-surface2/75 p-4 text-sm leading-relaxed text-secondary">
+                    Hey Sarah - loved your thread on community-led growth at Series A startups. We are building something adjacent and I think your audience would connect with it.
                   </div>
                 </div>
 
-                {/* Stats row */}
                 <div className="grid grid-cols-3 gap-3">
                   {[
-                    { label: "Open Rate", value: "67%", accent: "text-gold" },
-                    { label: "Reply Rate", value: "34%", accent: "text-blue" },
+                    { label: "Open", value: "67%", accent: "text-gold" },
+                    { label: "Reply", value: "34%", accent: "text-blue" },
                     { label: "Meetings", value: "12", accent: "text-primary" },
                   ].map((stat) => (
-                    <div
-                      key={stat.label}
-                      className="text-center p-3 rounded-xl bg-surface2/60 border border-border/20"
-                    >
-                      <div className={`text-lg font-bold ${stat.accent}`}>
-                        {stat.value}
-                      </div>
-                      <div className="text-[11px] text-muted mt-0.5">{stat.label}</div>
+                    <div key={stat.label} className="rounded-xl border border-border/25 bg-surface2/65 p-3.5 text-center">
+                      <div className={`text-lg font-bold ${stat.accent}`}>{stat.value}</div>
+                      <div className="mt-0.5 text-[11px] uppercase tracking-[0.12em] text-muted">{stat.label}</div>
                     </div>
                   ))}
                 </div>
 
-                {/* Action bar */}
                 <div className="flex gap-2.5">
-                  <button className="flex-1 h-[44px] bg-gold text-bg text-sm font-semibold rounded-xl">
-                    Send Sequence &rarr;
+                  <button className="h-[44px] flex-1 rounded-xl bg-gold text-sm font-semibold tracking-wide text-bg">
+                    Launch Sequence
                   </button>
-                  <button className="px-5 h-[44px] border border-border text-secondary text-sm rounded-xl hover:border-border/80 transition-colors">
+                  <button className="h-[44px] rounded-xl border border-border px-5 text-sm text-secondary transition-colors hover:border-secondary/40 hover:text-primary">
                     Edit
                   </button>
                 </div>

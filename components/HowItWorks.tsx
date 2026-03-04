@@ -1,28 +1,28 @@
-"use client";
+﻿"use client";
 
 import { motion } from "framer-motion";
 
 const steps = [
   {
     number: "01",
-    title: "Import your leads",
+    title: "Define your tone",
     description:
-      "Upload a CSV, connect your CRM, or paste a LinkedIn URL. We pull in names, roles, companies, and recent activity automatically.",
-    detail: "Works with HubSpot, Salesforce, Apollo, and CSV imports.",
+      "Upload examples and guardrails so every message matches your voice and brand standards.",
+    detail: "Set language boundaries, preferred phrasing, and banned patterns.",
   },
   {
     number: "02",
-    title: "AI crafts the perfect message",
+    title: "Generate personal drafts",
     description:
-      "Our engine researches each lead — their tweets, posts, company news — and writes a message that sounds like you actually know them.",
-    detail: "Each message is unique. No templates, no mail-merge tags.",
+      "Lowkey-Reach researches each lead and writes outreach copy grounded in real context.",
+    detail: "No mail-merge filler and no recycled generic scripts.",
   },
   {
     number: "03",
-    title: "Send, track, and book meetings",
+    title: "Run measured follow-ups",
     description:
-      "Launch sequences with smart send-time optimization. Track opens, replies, and clicks in real-time. Watch your calendar fill up.",
-    detail: "Built-in A/B testing and follow-up sequences included.",
+      "Launch sequences with timing controls, auto-stop logic, and signal-based prioritization.",
+    detail: "Track opens, replies, meetings, and conversion quality in one view.",
   },
 ];
 
@@ -35,52 +35,32 @@ export default function HowItWorks() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.5 }}
-          className="text-center mb-16"
+          className="mb-12 text-center md:mb-14"
         >
-          <p className="text-[11px] text-gold uppercase tracking-[0.2em] mb-4 font-medium">
-            How It Works
-          </p>
-          <h2 className="text-section font-serif font-semibold text-primary">
-            Three steps to{" "}
-            <span className="italic text-gradient-gold">meaningful</span> outreach
+          <p className="mb-4 text-[11px] font-medium uppercase tracking-[0.2em] text-gold">How It Works</p>
+          <h2 className="mx-auto max-w-[22ch] font-serif text-section font-semibold text-primary">
+            A simple three-step system with premium control.
           </h2>
         </motion.div>
 
-        <div className="max-w-[680px] mx-auto">
+        <div className="grid gap-5 md:grid-cols-3">
           {steps.map((step, i) => (
-            <motion.div
+            <motion.article
               key={step.number}
-              initial={{ opacity: 0, x: -16 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.45, delay: i * 0.1 }}
-              className="relative flex gap-7 pb-14 last:pb-0 group"
+              transition={{ duration: 0.45, delay: i * 0.08 }}
+              className="group rounded-card border border-border/55 bg-surface1 p-7 transition-all duration-300 hover:-translate-y-[3px] hover:border-gold/25 hover:shadow-card-hover md:p-8"
             >
-              {/* Timeline line */}
-              {i < steps.length - 1 && (
-                <div className="absolute left-[22px] top-[56px] w-px h-[calc(100%-56px)] bg-gradient-to-b from-border/60 to-border/20" />
-              )}
-
-              {/* Step number */}
-              <div className="flex-shrink-0 w-[44px] h-[44px] rounded-xl bg-surface2 border border-border/60
-                              flex items-center justify-center group-hover:border-gold/30 group-hover:bg-gold/5
-                              transition-all duration-300">
-                <span className="text-[13px] font-mono font-bold text-gold tracking-wider">
-                  {step.number}
-                </span>
+              <div className="mb-6 flex items-center justify-between">
+                <span className="font-serif text-[44px] leading-none text-gold/95">{step.number}</span>
+                <span className="h-px w-16 bg-gradient-to-r from-gold/40 to-transparent" />
               </div>
-
-              {/* Content */}
-              <div className="flex-1 pt-1.5">
-                <h3 className="text-[17px] font-semibold text-primary mb-2.5 leading-snug">
-                  {step.title}
-                </h3>
-                <p className="text-sm text-secondary leading-relaxed mb-2.5 max-w-prose">
-                  {step.description}
-                </p>
-                <p className="text-xs text-muted italic">{step.detail}</p>
-              </div>
-            </motion.div>
+              <h3 className="mb-3 text-[18px] font-semibold leading-snug text-primary">{step.title}</h3>
+              <p className="mb-3 text-sm leading-relaxed text-secondary">{step.description}</p>
+              <p className="text-xs italic leading-relaxed text-muted">{step.detail}</p>
+            </motion.article>
           ))}
         </div>
       </div>
