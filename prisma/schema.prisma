@@ -1,0 +1,226 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id             String            @id @default(cuid())
+  name           String?
+  email          String            @unique
+  passwordHash   String
+  createdAt      DateTime          @default(now())
+  updatedAt      DateTime          @updatedAt
+  memberships    WorkspaceMember[]
+  workspacesMade Workspace[]       @relation("WorkspaceCreator")
+  campaignsMade  Campaign[]        @relation("CampaignCreator")
+}
+
+model Workspace {
+  id           String            @id @default(cuid())
+  name         String
+  slug         String            @unique
+  createdAt    DateTime          @default(now())
+  updatedAt    DateTime          @updatedAt
+  createdById  String
+  createdBy    User              @relation("WorkspaceCreator", fields: [createdById], references: [id])
+  members      WorkspaceMember[]
+  leads        Lead[]
+  leadTags     LeadTag[]
+  campaigns    Campaign[]
+  usageMetrics UsageMetric[]
+  messages     GeneratedMessage[]
+
+  @@index([createdById])
+}
+
+model WorkspaceMember {
+  workspaceId String
+  userId      String
+  role        String    @default("MEMBER")
+  joinedAt    DateTime  @default(now())
+  workspace   Workspace @relation(fields: [workspaceId], references: [id])
+  user        User      @relation(fields: [userId], references: [id])
+
+  @@id([workspaceId, userId])
+  @@index([userId])
+}
+
+model Lead {
+  id             String              @id @default(cuid())
+  workspaceId    String
+  fullName       String
+  email          String
+  company        String?
+  title          String?
+  website        String?
+  linkedinUrl    String?
+  notes          String?
+  status         String              @default("NEW")
+  createdAt      DateTime            @default(now())
+  updatedAt      DateTime            @updatedAt
+  workspace      Workspace           @relation(fields: [workspaceId], references: [id])
+  tagAssignments LeadTagAssignment[]
+  campaignLeads  CampaignLead[]
+  messages       GeneratedMessage[]
+
+  @@index([workspaceId])
+  @@index([email])
+  @@unique([workspaceId, email])
+}
+
+model LeadTag {
+  id          String              @id @default(cuid())
+  workspaceId String
+  name        String
+  color       String?
+  createdAt   DateTime            @default(now())
+  workspace   Workspace           @relation(fields: [workspaceId], references: [id])
+  assignments LeadTagAssignment[]
+
+  @@index([workspaceId])
+  @@unique([workspaceId, name])
+}
+
+model LeadTagAssignment {
+  leadId String
+  tagId  String
+  lead   Lead    @relation(fields: [leadId], references: [id])
+  tag    LeadTag @relation(fields: [tagId], references: [id])
+
+  @@id([leadId, tagId])
+}
+
+model Campaign {
+  id            String            @id @default(cuid())
+  workspaceId   String
+  createdById   String
+  name          String
+  goal          String?
+  status        String            @default("DRAFT")
+  createdAt     DateTime          @default(now())
+  updatedAt     DateTime          @updatedAt
+  workspace     Workspace         @relation(fields: [workspaceId], references: [id])
+  createdBy     User              @relation("CampaignCreator", fields: [createdById], references: [id])
+  steps         SequenceStep[]
+  campaignLeads CampaignLead[]
+  messages      GeneratedMessage[]
+
+  @@index([workspaceId])
+  @@index([createdById])
+}
+
+model SequenceStep {
+  id           String           @id @default(cuid())
+  campaignId   String
+  stepOrder    Int
+  type         String           @default("EMAIL")
+  subject      String?
+  bodyTemplate String
+  delayHours   Int              @default(0)
+  stopOnReply  Boolean          @default(true)
+  createdAt    DateTime         @default(now())
+  campaign     Campaign         @relation(fields: [campaignId], references: [id])
+  sends        SendEvent[]
+  messages     GeneratedMessage[]
+
+  @@unique([campaignId, stepOrder])
+  @@index([campaignId])
+}
+
+model CampaignLead {
+  id            String       @id @default(cuid())
+  campaignId    String
+  leadId        String
+  status        String       @default("PENDING")
+  lastMessageAt DateTime?
+  repliedAt     DateTime?
+  meetingAt     DateTime?
+  createdAt     DateTime     @default(now())
+  campaign      Campaign     @relation(fields: [campaignId], references: [id])
+  lead          Lead         @relation(fields: [leadId], references: [id])
+  sends         SendEvent[]
+  replies       ReplyEvent[]
+  meetings      MeetingEvent[]
+
+  @@index([campaignId])
+  @@index([leadId])
+  @@unique([campaignId, leadId])
+}
+
+model GeneratedMessage {
+  id          String        @id @default(cuid())
+  workspaceId String
+  campaignId  String?
+  leadId      String
+  stepId      String?
+  subject     String?
+  body        String
+  tone        String?
+  createdAt   DateTime      @default(now())
+  workspace   Workspace     @relation(fields: [workspaceId], references: [id])
+  campaign    Campaign?     @relation(fields: [campaignId], references: [id])
+  lead        Lead          @relation(fields: [leadId], references: [id])
+  step        SequenceStep? @relation(fields: [stepId], references: [id])
+
+  @@index([workspaceId])
+  @@index([campaignId])
+  @@index([leadId])
+}
+
+model SendEvent {
+  id                String        @id @default(cuid())
+  campaignLeadId    String
+  sequenceStepId    String?
+  providerMessageId String?
+  status            String        @default("PENDING")
+  scheduledFor      DateTime?
+  sentAt            DateTime?
+  error             String?
+  campaignLead      CampaignLead  @relation(fields: [campaignLeadId], references: [id])
+  sequenceStep      SequenceStep? @relation(fields: [sequenceStepId], references: [id])
+
+  @@index([campaignLeadId])
+  @@index([status])
+}
+
+model ReplyEvent {
+  id                String       @id @default(cuid())
+  campaignLeadId    String
+  providerMessageId String?
+  snippet           String
+  rawText           String?
+  receivedAt        DateTime     @default(now())
+  campaignLead      CampaignLead @relation(fields: [campaignLeadId], references: [id])
+
+  @@index([campaignLeadId])
+  @@index([receivedAt])
+}
+
+model MeetingEvent {
+  id             String       @id @default(cuid())
+  campaignLeadId String
+  meetingAt      DateTime
+  source         String?
+  note           String?
+  createdAt      DateTime     @default(now())
+  campaignLead   CampaignLead @relation(fields: [campaignLeadId], references: [id])
+
+  @@index([campaignLeadId])
+}
+
+model UsageMetric {
+  id           String    @id @default(cuid())
+  workspaceId  String
+  metricDate   DateTime
+  messagesSent Int       @default(0)
+  replies      Int       @default(0)
+  meetings     Int       @default(0)
+  workspace    Workspace @relation(fields: [workspaceId], references: [id])
+
+  @@index([workspaceId])
+  @@unique([workspaceId, metricDate])
+}

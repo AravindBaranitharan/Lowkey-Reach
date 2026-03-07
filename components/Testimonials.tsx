@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { motion } from "framer-motion";
 
@@ -34,7 +34,7 @@ export default function Testimonials() {
                 ))}
               </div>
               <blockquote className="mb-8 font-serif text-[24px] leading-[1.38] text-primary md:text-[30px]">
-                "We switched from generic outbound tools and moved from 4% to 31% reply rate in the first week. Prospects assumed each note was hand-written."
+                &ldquo;We switched from generic outbound tools and moved from 4% to 31% reply rate in the first week. Prospects assumed each note was hand-written.&rdquo;
               </blockquote>
             </div>
             <div className="flex items-center gap-4 border-t border-border/35 pt-6">

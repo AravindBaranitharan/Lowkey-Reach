@@ -1,36 +1,85 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Lowkey-Reach
 
-## Getting Started
+Lowkey-Reach is now split into two experiences:
 
-First, run the development server:
+- Marketing landing page at `/`
+- Product app shell with auth and workspace routes (`/dashboard`, `/leads`, `/campaigns`, `/analytics`, `/settings`)
+
+## Tech Stack
+
+- Next.js 14 (App Router)
+- TypeScript
+- Tailwind CSS
+- Prisma + SQLite (local dev)
+- Cookie-based session auth (server actions)
+
+## Local Setup (D drive friendly)
+
+1. Install dependencies
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Copy environment template
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+copy .env.example .env.local
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+3. Make sure `.env.local` has:
 
-## Learn More
+```env
+DATABASE_URL="file:./dev.db"
+SESSION_SECRET="your-long-random-secret"
+```
 
-To learn more about Next.js, take a look at the following resources:
+4. Generate Prisma client
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm run db:generate
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+5. Push schema to local SQLite database
 
-## Deploy on Vercel
+```bash
+npx prisma db push
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+6. Start app
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm run dev -- --port 5000
+```
+
+Open [http://localhost:5000](http://localhost:5000).
+
+## Auth Flow
+
+- `GET /sign-up`: create account + workspace
+- `GET /sign-in`: sign in
+- Successful auth redirects to `/dashboard`
+- Product routes in `app/(app)` are protected via `requireAuth()`
+
+## Implemented Product Foundation
+
+- Prisma schema for users, workspaces, leads, campaigns, sequence steps, send/reply/meeting events, and usage metrics.
+- Server-side auth actions:
+  - `signUpAction`
+  - `signInAction`
+  - `signOutAction`
+- Session cookie utilities with HMAC signing.
+- Protected app layout and starter pages:
+  - `/dashboard`
+  - `/leads`
+  - `/campaigns`
+  - `/analytics`
+  - `/settings`
+
+## Next Build Targets
+
+1. Leads CRUD + CSV import UI + parser
+2. Campaign builder (sequence step editor)
+3. AI message generation endpoint and draft review UI
+4. Send queue worker and provider integration
+5. Inbox/reply ingestion and meeting tracking
