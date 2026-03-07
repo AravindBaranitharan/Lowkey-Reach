@@ -2,53 +2,67 @@
 
 const config: Config = {
   content: [
-    "./components/**/*.{js,ts,jsx,tsx,mdx}",
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
+    "./components/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   theme: {
     extend: {
       colors: {
-        bg: "#0B0B0D",
-        surface1: "#121217",
-        surface2: "#17171D",
-        surface3: "#1D1D24",
-        border: "#2A2A33",
-        primary: "#F2EDE3",
-        secondary: "#B8B1A2",
-        muted: "#8F8778",
-        gold: "#C8A46B",
-        "gold-dim": "#A38550",
-        blue: "#7EA0FF",
-        "blue-dim": "#5A7ACC",
+        clay: {
+          canvas: "#F4F1FA",
+          foreground: "#332F3A",
+          muted: "#635F69",
+          accent: "#7C3AED",
+          accentAlt: "#DB2777",
+          sky: "#0EA5E9",
+          success: "#10B981",
+          warning: "#F59E0B",
+          cardBg: "rgba(255, 255, 255, 0.72)",
+        },
       },
       fontFamily: {
-        serif: ["var(--font-cormorant)", "Cormorant Garamond", "Georgia", "serif"],
-        sans: ["var(--font-manrope)", "Manrope", "system-ui", "sans-serif"],
-      },
-      fontSize: {
-        hero: ["clamp(48px, 7vw, 88px)", { lineHeight: "1.08", letterSpacing: "-0.03em" }],
-        section: ["clamp(30px, 4vw, 52px)", { lineHeight: "1.12", letterSpacing: "-0.02em" }],
-        "body-lg": ["18px", { lineHeight: "1.7" }],
-        body: ["16px", { lineHeight: "1.7" }],
-      },
-      maxWidth: {
-        container: "1240px",
-        prose: "62ch",
-      },
-      borderRadius: {
-        card: "20px",
+        sans: ["var(--font-dm-sans)", "sans-serif"],
+        display: ["var(--font-nunito)", "sans-serif"],
       },
       boxShadow: {
-        luxury: "0 8px 32px -4px rgba(0,0,0,0.5), 0 2px 8px -2px rgba(0,0,0,0.3)",
-        "luxury-lg": "0 16px 48px -8px rgba(0,0,0,0.62), 0 4px 12px -4px rgba(0,0,0,0.42)",
-        "gold-glow": "0 0 40px -8px rgba(200,164,107,0.15), 0 0 80px -16px rgba(200,164,107,0.08)",
-        "card-hover": "0 14px 42px -8px rgba(0,0,0,0.58), 0 4px 16px -4px rgba(0,0,0,0.36)",
+        clayDeep:
+          "30px 30px 60px #cdc6d9, -30px -30px 60px #ffffff, inset 10px 10px 20px rgba(139, 92, 246, 0.05), inset -10px -10px 20px rgba(255, 255, 255, 0.8)",
+        clayCard:
+          "16px 16px 32px rgba(160, 150, 180, 0.2), -10px -10px 24px rgba(255, 255, 255, 0.9), inset 6px 6px 12px rgba(139, 92, 246, 0.03), inset -6px -6px 12px rgba(255, 255, 255, 1)",
+        clayCardHover:
+          "22px 22px 38px rgba(124, 58, 237, 0.25), -12px -12px 26px rgba(255, 255, 255, 0.95), inset 8px 8px 16px rgba(139, 92, 246, 0.06), inset -8px -8px 16px rgba(255, 255, 255, 1)",
+        clayButton:
+          "12px 12px 24px rgba(139, 92, 246, 0.3), -8px -8px 16px rgba(255, 255, 255, 0.4), inset 4px 4px 8px rgba(255, 255, 255, 0.4), inset -4px -4px 8px rgba(0, 0, 0, 0.1)",
+        clayButtonHover:
+          "16px 16px 28px rgba(124, 58, 237, 0.35), -10px -10px 18px rgba(255, 255, 255, 0.45), inset 4px 4px 8px rgba(255, 255, 255, 0.5), inset -4px -4px 8px rgba(0, 0, 0, 0.12)",
+        clayPressed: "inset 10px 10px 20px #d9d4e3, inset -10px -10px 20px #ffffff",
       },
-      spacing: {
-        "section-y": "clamp(56px, 7vw, 96px)",
+      keyframes: {
+        "clay-float": {
+          "0%, 100%": { transform: "translateY(0) rotate(0deg)" },
+          "50%": { transform: "translateY(-20px) rotate(2deg)" },
+        },
+        "clay-float-delayed": {
+          "0%, 100%": { transform: "translateY(0) rotate(0deg)" },
+          "50%": { transform: "translateY(-15px) rotate(-2deg)" },
+        },
+        "clay-float-slow": {
+          "0%, 100%": { transform: "translateY(0) rotate(0deg)" },
+          "50%": { transform: "translateY(-30px) rotate(5deg)" },
+        },
+        "clay-breathe": {
+          "0%, 100%": { transform: "scale(1)" },
+          "50%": { transform: "scale(1.02)" },
+        },
       },
       animation: {
-        "pulse-slow": "pulse 3s ease-in-out infinite",
+        "clay-float": "clay-float 8s ease-in-out infinite",
+        "clay-float-delayed": "clay-float-delayed 10s ease-in-out infinite",
+        "clay-float-slow": "clay-float-slow 12s ease-in-out infinite",
+        "clay-breathe": "clay-breathe 6s ease-in-out infinite",
+      },
+      backdropBlur: {
+        clay: "30px",
       },
     },
   },
@@ -56,3 +70,4 @@ const config: Config = {
 };
 
 export default config;
+

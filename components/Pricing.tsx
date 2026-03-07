@@ -1,102 +1,72 @@
-﻿"use client";
-
-import { motion } from "framer-motion";
+﻿const plans = [
+  {
+    name: "Starter",
+    price: "$39",
+    subtitle: "Solo founders",
+    features: ["300 enriched leads", "5 active sequences", "Core analytics"],
+    popular: false,
+  },
+  {
+    name: "Growth",
+    price: "$99",
+    subtitle: "Small GTM teams",
+    features: ["2,500 enriched leads", "Unlimited sequences", "Voice locking + QA"],
+    popular: true,
+  },
+  {
+    name: "Scale",
+    price: "Custom",
+    subtitle: "Outbound orgs",
+    features: ["Custom data pipelines", "Workflow approvals", "Dedicated success partner"],
+    popular: false,
+  },
+];
 
 export default function Pricing() {
   return (
-    <section id="pricing" className="section-padding bg-surface1/35">
-      <div className="container-main">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.5 }}
-          className="mb-12 text-center md:mb-14"
-        >
-          <p className="mb-4 text-[11px] font-medium uppercase tracking-[0.2em] text-gold">Pricing</p>
-          <h2 className="font-serif text-section font-semibold text-primary">
-            Start lean. Scale when your engine is proven.
-          </h2>
-          <p className="mt-4 text-sm text-secondary">Lock in beta pricing before the public rollout.</p>
-        </motion.div>
+    <section className="space-y-8" id="pricing">
+      <div className="text-center">
+        <p className="text-sm font-bold uppercase tracking-[0.24em] text-clay-accent">Pricing</p>
+        <h2 className="clay-heading mt-3 text-3xl font-black tracking-tight sm:text-4xl md:text-5xl">
+          Flexible plans for every outreach stage.
+        </h2>
+      </div>
 
-        <div className="mx-auto grid max-w-[860px] gap-6 md:grid-cols-2">
-          <motion.article
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-50px" }}
-            transition={{ duration: 0.45 }}
-            className="glow-gold relative rounded-card border border-gold/25 bg-surface1 p-8 md:p-9"
+      <div className="grid gap-6 md:grid-cols-3">
+        {plans.map((plan) => (
+          <article
+            key={plan.name}
+            className={`relative clay-card clay-card-hover p-8 ${plan.popular ? "md:scale-[1.06]" : ""}`}
           >
-            <div className="absolute -top-3 left-7 rounded-full bg-gold px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.12em] text-bg">
-              Recommended
-            </div>
-            <h3 className="mb-1 text-lg font-semibold text-primary">Beta Pro</h3>
-            <p className="mb-5 text-xs text-muted">For solo builders and lean teams</p>
-            <div className="mb-7 flex items-baseline gap-1.5">
-              <span className="font-serif text-[44px] font-bold text-primary">$39</span>
-              <span className="text-sm text-muted">/month</span>
-            </div>
-            <ul className="mb-8 space-y-3">
-              {[
-                "5,000 personalized sends per month",
-                "Tone Lock and Persona Memory",
-                "Smart follow-up automation",
-                "Real-time performance analytics",
-                "CRM integrations",
-                "Priority onboarding support",
-              ].map((item) => (
-                <li key={item} className="flex items-start gap-3 text-sm text-secondary">
-                  <span className="mt-0.5 text-xs text-gold">+</span>
-                  {item}
+            {plan.popular && (
+              <span className="absolute -top-4 left-1/2 -translate-x-1/2 rounded-full bg-gradient-to-br from-[#A78BFA] to-[#7C3AED] px-4 py-1 text-xs font-black uppercase tracking-widest text-white shadow-clayButton">
+                Most popular
+              </span>
+            )}
+
+            <p className="text-sm font-bold uppercase tracking-widest text-clay-muted">{plan.subtitle}</p>
+            <h3 className="clay-heading mt-2 text-3xl font-black tracking-tight">{plan.name}</h3>
+            <p className="clay-heading mt-4 text-5xl font-black text-clay-accent">{plan.price}</p>
+            <p className="mt-1 text-sm font-bold uppercase tracking-wider text-clay-muted">
+              {plan.price === "Custom" ? "for enterprise needs" : "per workspace / month"}
+            </p>
+
+            <ul className="mt-6 space-y-3">
+              {plan.features.map((feature) => (
+                <li key={feature} className="clay-card flex items-center gap-3 rounded-[20px] px-4 py-3">
+                  <span className="h-3 w-3 rounded-full bg-[#10B981]" />
+                  <span className="text-sm font-bold text-clay-muted">{feature}</span>
                 </li>
               ))}
             </ul>
-            <a
-              href="#"
-              className="block h-[52px] w-full rounded-full bg-gold text-center text-[13px] font-semibold uppercase tracking-[0.08em] leading-[52px] text-bg transition-colors duration-300 hover:bg-gold-dim"
-            >
-              Reserve Beta Spot
-            </a>
-            <p className="mt-3.5 text-center text-[11px] tracking-wide text-muted">No credit card required</p>
-          </motion.article>
 
-          <motion.article
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-50px" }}
-            transition={{ duration: 0.45, delay: 0.08 }}
-            className="rounded-card border border-border/55 bg-surface1 p-8 md:p-9"
-          >
-            <h3 className="mb-1 text-lg font-semibold text-primary">Studio</h3>
-            <p className="mb-5 text-xs text-muted">For multi-brand teams and agencies</p>
-            <div className="mb-7 flex items-baseline gap-1.5">
-              <span className="font-serif text-[44px] font-bold text-primary">Custom</span>
-            </div>
-            <ul className="mb-8 space-y-3">
-              {[
-                "Unlimited message volume",
-                "Workspace and role controls",
-                "Advanced routing workflows",
-                "Custom integrations and API",
-                "Dedicated success manager",
-                "SLA and premium support",
-              ].map((item) => (
-                <li key={item} className="flex items-start gap-3 text-sm text-muted">
-                  <span className="mt-0.5 text-xs text-border">+</span>
-                  {item}
-                </li>
-              ))}
-            </ul>
-            <a
-              href="#"
-              className="block h-[48px] w-full rounded-full border border-border text-center text-[13px] font-medium uppercase tracking-[0.08em] leading-[48px] text-secondary transition-all duration-300 hover:border-secondary/40 hover:text-primary"
-            >
-              Talk to Sales
-            </a>
-          </motion.article>
-        </div>
+            <button className="clay-btn-primary mt-7 h-14 w-full text-sm font-bold tracking-wide">
+              Choose {plan.name}
+            </button>
+          </article>
+        ))}
       </div>
     </section>
   );
 }
+

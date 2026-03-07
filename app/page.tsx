@@ -1,41 +1,46 @@
-﻿import Navbar from "@/components/Navbar";
-import Hero from "@/components/Hero";
-import TrustStrip from "@/components/TrustStrip";
-import ProblemCards from "@/components/ProblemCards";
-import HowItWorks from "@/components/HowItWorks";
-import ProductPreview from "@/components/ProductPreview";
+﻿import FAQ from "@/components/FAQ";
 import FeatureGrid from "@/components/FeatureGrid";
-import UseCases from "@/components/UseCases";
-import Testimonials from "@/components/Testimonials";
-import Pricing from "@/components/Pricing";
-import FAQ from "@/components/FAQ";
-import FooterCTA from "@/components/FooterCTA";
 import Footer from "@/components/Footer";
+import FooterCTA from "@/components/FooterCTA";
+import Hero from "@/components/Hero";
+import HowItWorks from "@/components/HowItWorks";
+import Navbar from "@/components/Navbar";
+import Pricing from "@/components/Pricing";
+import ProblemCards from "@/components/ProblemCards";
+import ProductPreview from "@/components/ProductPreview";
 import ProgressRail from "@/components/ProgressRail";
+import Testimonials from "@/components/Testimonials";
+import TrustStrip from "@/components/TrustStrip";
+import UseCases from "@/components/UseCases";
 
 export default function Home() {
   return (
-    <main className="relative overflow-x-clip">
-      <div className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute left-1/2 top-0 h-[560px] w-[860px] -translate-x-1/2 rounded-full bg-gold/[0.05] blur-[140px]" />
-        <div className="absolute right-[-220px] top-[420px] h-[520px] w-[520px] rounded-full bg-blue/[0.04] blur-[130px]" />
-        <div className="absolute left-[-260px] top-[980px] h-[480px] w-[480px] rounded-full bg-gold/[0.03] blur-[120px]" />
+    <main className="relative pb-16 pt-6 sm:pt-8">
+      <div className="clay-blob-wrap">
+        <div className="clay-blob -left-[12%] -top-[10%] bg-[#8b5cf6]/15 animate-clay-float" />
+        <div className="clay-blob -right-[8%] top-[18%] bg-[#ec4899]/12 animate-clay-float-delayed" />
+        <div className="clay-blob bottom-[-22%] left-[24%] bg-[#0ea5e9]/12 animate-clay-float-slow" />
+        <div className="clay-blob bottom-[8%] right-[20%] bg-[#10b981]/10 animate-clay-float" />
       </div>
 
       <ProgressRail />
-      <Navbar />
-      <Hero />
-      <TrustStrip />
-      <ProblemCards />
-      <HowItWorks />
-      <ProductPreview />
-      <FeatureGrid />
-      <UseCases />
-      <Testimonials />
-      <Pricing />
-      <FAQ />
-      <FooterCTA />
-      <Footer />
+
+      <div className="container-clay space-y-14 sm:space-y-20">
+        <Navbar />
+        <Hero />
+        <TrustStrip />
+        <ProblemCards />
+        <FeatureGrid />
+        <ProductPreview />
+        <HowItWorks />
+        <UseCases />
+        <Pricing />
+        <Testimonials />
+        <FAQ />
+        <FooterCTA />
+        <Footer />
+      </div>
     </main>
   );
 }
+

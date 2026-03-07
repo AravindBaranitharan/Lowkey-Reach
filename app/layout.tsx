@@ -1,30 +1,23 @@
 ﻿import type { Metadata } from "next";
-import { Cormorant_Garamond, Manrope } from "next/font/google";
+import { DM_Sans, Nunito } from "next/font/google";
 import "./globals.css";
 
-const cormorant = Cormorant_Garamond({
+const dmSans = DM_Sans({
+  variable: "--font-dm-sans",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-cormorant",
-  display: "swap",
+  weight: ["400", "500", "700"],
 });
 
-const manrope = Manrope({
+const nunito = Nunito({
+  variable: "--font-nunito",
   subsets: ["latin"],
-  variable: "--font-manrope",
-  display: "swap",
+  weight: ["700", "800", "900"],
 });
 
 export const metadata: Metadata = {
-  title: "Lowkey-Reach - Outreach That Does Not Feel Like Outreach",
+  title: "Lowkey-Reach | Personal outreach that gets replies",
   description:
-    "Lowkey-Reach helps creators, founders, and lean teams run personalized outreach at scale without spammy messaging.",
-  openGraph: {
-    title: "Lowkey-Reach - Outreach That Does Not Feel Like Outreach",
-    description:
-      "AI-powered outreach for creators, founders, and small teams with real personalization.",
-    type: "website",
-  },
+    "Lowkey-Reach helps founders and teams send thoughtful outreach with AI-powered personalization and focused sequencing.",
 };
 
 export default function RootLayout({
@@ -33,8 +26,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${cormorant.variable} ${manrope.variable}`}>
-      <body>{children}</body>
+    <html lang="en" className={`${dmSans.variable} ${nunito.variable}`}>
+      <body className="bg-clay-canvas text-clay-foreground font-sans antialiased">
+        {children}
+      </body>
     </html>
   );
 }
+

@@ -2,104 +2,148 @@
 @tailwind components;
 @tailwind utilities;
 
-@layer base {
-  html {
-    scroll-behavior: smooth;
-    font-size: 16px;
-    background-color: #0b0b0d;
-  }
-
-  body {
-    @apply text-primary antialiased font-sans;
-    min-height: 100vh;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    background-color: #0b0b0d;
-    background-image:
-      radial-gradient(1200px 620px at 50% -180px, rgba(200, 164, 107, 0.09) 0%, transparent 68%),
-      radial-gradient(760px 420px at 92% 30%, rgba(126, 160, 255, 0.05) 0%, transparent 70%),
-      linear-gradient(180deg, #0b0b0d 0%, #0a0a0c 42%, #09090b 100%);
-  }
-
-  body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: 9999;
-    pointer-events: none;
-    opacity: 0.02;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    background-repeat: repeat;
-    background-size: 512px 512px;
-  }
-
-  body::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: -1;
-    background: radial-gradient(95% 65% at 50% 0%, transparent 28%, rgba(0, 0, 0, 0.45) 100%);
-  }
-
-  ::selection {
-    background: rgba(200, 164, 107, 0.25);
-    color: #f2ede3;
-  }
+:root {
+  color-scheme: light;
 }
 
-@layer components {
-  .container-main {
-    width: min(1240px, 92vw);
-    margin-left: auto;
-    margin-right: auto;
-    padding-left: 20px;
-    padding-right: 20px;
-  }
-
-  @media (min-width: 768px) {
-    .container-main {
-      padding-left: 28px;
-      padding-right: 28px;
-    }
-  }
-
-  @media (min-width: 1200px) {
-    .container-main {
-      padding-left: 40px;
-      padding-right: 40px;
-    }
-  }
+* {
+  box-sizing: border-box;
 }
 
-@layer utilities {
-  .text-gradient-gold {
-    background: linear-gradient(135deg, #c8a46b 0%, #ebd8b2 50%, #c8a46b 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background: #f4f1fa;
+  color: #332f3a;
+}
+
+.clay-heading {
+  font-family: var(--font-nunito), sans-serif;
+}
+
+.clay-text-gradient {
+  background: linear-gradient(120deg, #332f3a 20%, #7c3aed 60%, #db2777 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.clay-shell {
+  position: relative;
+  overflow: hidden;
+  border-radius: 56px;
+  background: rgba(255, 255, 255, 0.62);
+  box-shadow: 30px 30px 60px #cdc6d9, -30px -30px 60px #ffffff,
+    inset 10px 10px 20px rgba(139, 92, 246, 0.05),
+    inset -10px -10px 20px rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(30px);
+}
+
+.clay-card {
+  border-radius: 32px;
+  background: rgba(255, 255, 255, 0.75);
+  box-shadow: 16px 16px 32px rgba(160, 150, 180, 0.2),
+    -10px -10px 24px rgba(255, 255, 255, 0.9),
+    inset 6px 6px 12px rgba(139, 92, 246, 0.03),
+    inset -6px -6px 12px rgba(255, 255, 255, 1);
+  backdrop-filter: blur(24px);
+}
+
+.clay-card-hover {
+  transition: all 0.5s ease;
+}
+
+.clay-card-hover:hover {
+  transform: translateY(-8px);
+  box-shadow: 22px 22px 38px rgba(124, 58, 237, 0.25),
+    -12px -12px 26px rgba(255, 255, 255, 0.95),
+    inset 8px 8px 16px rgba(139, 92, 246, 0.06),
+    inset -8px -8px 16px rgba(255, 255, 255, 1);
+}
+
+.clay-btn-primary {
+  border: 0;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #a78bfa 0%, #7c3aed 100%);
+  color: #fff;
+  box-shadow: 12px 12px 24px rgba(139, 92, 246, 0.3),
+    -8px -8px 16px rgba(255, 255, 255, 0.4),
+    inset 4px 4px 8px rgba(255, 255, 255, 0.4), inset -4px -4px 8px rgba(0, 0, 0, 0.1);
+  transition: all 0.2s ease;
+}
+
+.clay-btn-primary:hover {
+  transform: translateY(-4px);
+  box-shadow: 16px 16px 28px rgba(124, 58, 237, 0.35),
+    -10px -10px 18px rgba(255, 255, 255, 0.45),
+    inset 4px 4px 8px rgba(255, 255, 255, 0.5),
+    inset -4px -4px 8px rgba(0, 0, 0, 0.12);
+}
+
+.clay-btn-primary:active {
+  transform: scale(0.92);
+  box-shadow: inset 10px 10px 20px #d9d4e3, inset -10px -10px 20px #ffffff;
+}
+
+.clay-btn-secondary {
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.85);
+  color: #332f3a;
+  box-shadow: 12px 12px 24px rgba(150, 140, 170, 0.22),
+    -8px -8px 16px rgba(255, 255, 255, 0.95),
+    inset 4px 4px 8px rgba(255, 255, 255, 0.35), inset -4px -4px 8px rgba(0, 0, 0, 0.06);
+  transition: all 0.2s ease;
+}
+
+.clay-btn-secondary:hover {
+  transform: translateY(-4px);
+}
+
+.clay-input {
+  border: 0;
+  border-radius: 20px;
+  background: #efebf5;
+  box-shadow: inset 10px 10px 20px #d9d4e3, inset -10px -10px 20px #ffffff;
+}
+
+.clay-input:focus {
+  outline: none;
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.2), inset 0 0 0 transparent;
+}
+
+.clay-blob-wrap {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  z-index: -1;
+}
+
+.clay-blob {
+  position: absolute;
+  height: 60vh;
+  width: 60vh;
+  border-radius: 9999px;
+  filter: blur(64px);
+}
+
+.container-clay {
+  margin-inline: auto;
+  width: min(1180px, calc(100% - 2rem));
+}
+
+@media (max-width: 640px) {
+  .clay-shell {
+    border-radius: 36px;
   }
 
-  .highlight-gold {
-    background-image: linear-gradient(transparent 65%, rgba(200, 164, 107, 0.2) 65%);
-    background-size: 100% 100%;
-    background-repeat: no-repeat;
-    padding: 0 0.1em;
-  }
-
-  .glow-gold {
-    box-shadow:
-      0 0 40px -8px rgba(200, 164, 107, 0.15),
-      0 0 80px -16px rgba(200, 164, 107, 0.08);
-  }
-
-  .glow-radial {
-    background: radial-gradient(50% 50% at 50% 50%, rgba(200, 164, 107, 0.08) 0%, transparent 100%);
-  }
-
-  .section-padding {
-    padding-top: clamp(56px, 7vw, 96px);
-    padding-bottom: clamp(56px, 7vw, 96px);
+  .clay-card {
+    border-radius: 26px;
   }
 }
 
@@ -114,30 +158,3 @@
   }
 }
 
-/* Focus styles - WCAG 2.2 AA */
-:focus-visible {
-  outline: 2px solid #c8a46b;
-  outline-offset: 3px;
-  border-radius: 4px;
-}
-
-:focus:not(:focus-visible) {
-  outline: none;
-}
-
-::-webkit-scrollbar {
-  width: 6px;
-}
-
-::-webkit-scrollbar-track {
-  background: #0b0b0d;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #2a2a33;
-  border-radius: 3px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #3a3a44;
-}
