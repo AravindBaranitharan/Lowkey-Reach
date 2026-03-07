@@ -23,9 +23,9 @@
 
 export default function UseCases() {
   return (
-    <section className="space-y-8">
+    <section className="clay-anchor-offset space-y-8" id="use-cases">
       <div className="max-w-3xl space-y-3">
-        <p className="text-sm font-bold uppercase tracking-[0.24em] text-clay-accent">Use cases</p>
+        <p className="clay-kicker">Use cases</p>
         <h2 className="clay-heading text-3xl font-black tracking-tight sm:text-4xl md:text-5xl">
           Designed for teams where outreach quality directly impacts revenue.
         </h2>
@@ -45,4 +45,3 @@ export default function UseCases() {
     </section>
   );
 }
-

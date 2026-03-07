@@ -23,9 +23,9 @@
 
 export default function FAQ() {
   return (
-    <section className="space-y-8" id="faq">
+    <section className="clay-anchor-offset space-y-8" id="faq">
       <div className="text-center">
-        <p className="text-sm font-bold uppercase tracking-[0.24em] text-clay-accent">FAQ</p>
+        <p className="clay-kicker">FAQ</p>
         <h2 className="clay-heading mt-3 text-3xl font-black tracking-tight sm:text-4xl md:text-5xl">
           Questions before you ship your first campaign.
         </h2>
@@ -33,7 +33,7 @@ export default function FAQ() {
 
       <div className="space-y-4">
         {faqs.map((faq) => (
-          <details key={faq.question} className="clay-card rounded-[24px] p-6">
+          <details key={faq.question} className="clay-card rounded-[24px] p-6 open:shadow-clayPressed">
             <summary className="cursor-pointer list-none pr-6 text-lg font-bold text-clay-foreground marker:content-none">
               {faq.question}
             </summary>
@@ -44,4 +44,3 @@ export default function FAQ() {
     </section>
   );
 }
-

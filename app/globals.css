@@ -14,10 +14,11 @@ html,
 body {
   margin: 0;
   min-height: 100%;
+  scroll-behavior: smooth;
 }
 
 body {
-  background: #f4f1fa;
+  background: radial-gradient(circle at 12% 10%, #ffffff 0%, #f4f1fa 42%, #ede8f7 100%);
   color: #332f3a;
 }
 
@@ -41,6 +42,7 @@ body {
     inset 10px 10px 20px rgba(139, 92, 246, 0.05),
     inset -10px -10px 20px rgba(255, 255, 255, 0.8);
   backdrop-filter: blur(30px);
+  border: 1px solid rgba(255, 255, 255, 0.75);
 }
 
 .clay-card {
@@ -51,10 +53,12 @@ body {
     inset 6px 6px 12px rgba(139, 92, 246, 0.03),
     inset -6px -6px 12px rgba(255, 255, 255, 1);
   backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.72);
 }
 
 .clay-card-hover {
-  transition: all 0.5s ease;
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .clay-card-hover:hover {
@@ -89,7 +93,15 @@ body {
   box-shadow: inset 10px 10px 20px #d9d4e3, inset -10px -10px 20px #ffffff;
 }
 
+.clay-btn-primary:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.28), 12px 12px 24px rgba(139, 92, 246, 0.3),
+    -8px -8px 16px rgba(255, 255, 255, 0.4), inset 4px 4px 8px rgba(255, 255, 255, 0.4),
+    inset -4px -4px 8px rgba(0, 0, 0, 0.1);
+}
+
 .clay-btn-secondary {
+  border: 1px solid rgba(124, 58, 237, 0.12);
   border-radius: 20px;
   background: rgba(255, 255, 255, 0.85);
   color: #332f3a;
@@ -101,6 +113,13 @@ body {
 
 .clay-btn-secondary:hover {
   transform: translateY(-4px);
+}
+
+.clay-btn-secondary:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.18), 12px 12px 24px rgba(150, 140, 170, 0.22),
+    -8px -8px 16px rgba(255, 255, 255, 0.95), inset 4px 4px 8px rgba(255, 255, 255, 0.35),
+    inset -4px -4px 8px rgba(0, 0, 0, 0.06);
 }
 
 .clay-input {
@@ -137,6 +156,29 @@ body {
   width: min(1180px, calc(100% - 2rem));
 }
 
+.clay-kicker {
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #7c3aed;
+}
+
+.clay-anchor-offset {
+  scroll-margin-top: 112px;
+}
+
+.clay-divider {
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    rgba(124, 58, 237, 0.02) 0%,
+    rgba(124, 58, 237, 0.18) 50%,
+    rgba(124, 58, 237, 0.02) 100%
+  );
+}
+
 @media (max-width: 640px) {
   .clay-shell {
     border-radius: 36px;
@@ -157,4 +199,3 @@ body {
     scroll-behavior: auto !important;
   }
 }
-

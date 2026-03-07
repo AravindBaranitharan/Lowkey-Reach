@@ -9,18 +9,20 @@ const checks = [
 
 export default function ProductPreview() {
   return (
-    <section className="clay-shell p-6 sm:p-10">
+    <section className="clay-anchor-offset clay-shell p-6 sm:p-10" id="product-preview">
       <div className="grid items-center gap-8 lg:grid-cols-2">
         <div className="space-y-5">
-          <p className="text-sm font-bold uppercase tracking-[0.24em] text-clay-accent">Product preview</p>
+          <p className="clay-kicker">Product preview</p>
           <h2 className="clay-heading text-3xl font-black tracking-tight sm:text-4xl md:text-5xl">
             Built for fast teams that still care about message quality.
           </h2>
 
           <div className="space-y-3">
-            {checks.map((item) => (
+            {checks.map((item, index) => (
               <div key={item} className="clay-card flex items-start gap-3 p-4">
-                <div className="mt-1 h-6 w-6 rounded-full bg-gradient-to-br from-[#34D399] to-[#10B981] shadow-clayButton" />
+                <div className="mt-1 flex h-6 w-6 items-center justify-center rounded-full bg-gradient-to-br from-[#34D399] to-[#10B981] text-xs font-black text-white shadow-clayButton">
+                  {index + 1}
+                </div>
                 <p className="text-base font-medium leading-relaxed text-clay-muted">{item}</p>
               </div>
             ))}
@@ -40,4 +42,3 @@ export default function ProductPreview() {
     </section>
   );
 }
-

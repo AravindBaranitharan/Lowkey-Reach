@@ -33,9 +33,9 @@
 
 export default function FeatureGrid() {
   return (
-    <section className="space-y-8">
+    <section className="clay-anchor-offset space-y-8" id="features">
       <div className="max-w-3xl space-y-3">
-        <p className="text-sm font-bold uppercase tracking-[0.24em] text-clay-accent">Feature architecture</p>
+        <p className="clay-kicker">Feature architecture</p>
         <h2 className="clay-heading text-3xl font-black tracking-tight sm:text-4xl md:text-5xl">
           A modern outbound operating system in a clay-style bento experience.
         </h2>
@@ -55,4 +55,3 @@ export default function FeatureGrid() {
     </section>
   );
 }
-

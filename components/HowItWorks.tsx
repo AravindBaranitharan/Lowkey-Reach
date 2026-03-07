@@ -21,9 +21,9 @@
 
 export default function HowItWorks() {
   return (
-    <section className="space-y-7">
+    <section className="clay-anchor-offset space-y-7" id="how-it-works">
       <div className="text-center">
-        <p className="text-sm font-bold uppercase tracking-[0.24em] text-clay-accent">How it works</p>
+        <p className="clay-kicker">How it works</p>
         <h2 className="clay-heading mt-3 text-3xl font-black tracking-tight sm:text-4xl md:text-5xl">
           Three simple steps to meaningful outbound.
         </h2>
@@ -45,4 +45,3 @@ export default function HowItWorks() {
     </section>
   );
 }
-

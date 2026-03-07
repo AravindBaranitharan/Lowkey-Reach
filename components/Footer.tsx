@@ -19,6 +19,9 @@
           <a href="#" className="transition-colors hover:text-clay-accent">
             Contact
           </a>
+          <a href="#" className="transition-colors hover:text-clay-accent">
+            X / Twitter
+          </a>
         </div>
       </div>
 
@@ -28,5 +31,3 @@
     </footer>
   );
 }
-
-

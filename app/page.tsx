@@ -29,6 +29,7 @@ export default function Home() {
         <Navbar />
         <Hero />
         <TrustStrip />
+        <div className="clay-divider" />
         <ProblemCards />
         <FeatureGrid />
         <ProductPreview />
@@ -43,4 +44,3 @@ export default function Home() {
     </main>
   );
 }
-

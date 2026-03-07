@@ -9,7 +9,7 @@ const stats = [
 
 export default function Hero() {
   return (
-    <section className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
+    <section className="clay-anchor-offset grid items-center gap-8 lg:grid-cols-2 lg:gap-12" id="hero">
       <div className="space-y-7">
         <span className="inline-flex rounded-full bg-white/80 px-5 py-2 text-sm font-bold text-clay-accent shadow-clayCard">
           Beta live for founders and GTM teams
@@ -25,13 +25,21 @@ export default function Hero() {
         </p>
 
         <div className="flex flex-col gap-4 sm:flex-row">
-          <button className="clay-btn-primary h-14 w-full px-8 text-base font-bold sm:w-auto">
+          <a
+            href="#pricing"
+            className="clay-btn-primary inline-flex h-14 w-full items-center justify-center px-8 text-base font-bold sm:w-auto"
+          >
             Start Free Trial
-          </button>
-          <button className="clay-btn-secondary h-14 w-full px-8 text-base font-bold sm:w-auto">
+          </a>
+          <a
+            href="#features"
+            className="clay-btn-secondary inline-flex h-14 w-full items-center justify-center px-8 text-base font-bold sm:w-auto"
+          >
             See Product Tour
-          </button>
+          </a>
         </div>
+
+        <p className="text-sm font-bold text-clay-muted">No credit card required. Setup in under 10 minutes.</p>
 
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 sm:gap-6">
           {stats.map((stat) => (
@@ -82,4 +90,3 @@ export default function Hero() {
     </section>
   );
 }
-

@@ -18,9 +18,9 @@
 
 export default function ProblemCards() {
   return (
-    <section className="space-y-7">
+    <section className="clay-anchor-offset space-y-7" id="problem">
       <div className="text-center">
-        <p className="text-sm font-bold uppercase tracking-[0.24em] text-clay-accent">The problem</p>
+        <p className="clay-kicker">The problem</p>
         <h2 className="clay-heading mt-3 text-3xl font-black tracking-tight sm:text-4xl md:text-5xl">
           Outreach is broken. <span className="clay-text-gradient">You know it.</span>
         </h2>
@@ -42,4 +42,3 @@ export default function ProblemCards() {
     </section>
   );
 }
-

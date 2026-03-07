@@ -24,9 +24,9 @@
 
 export default function Pricing() {
   return (
-    <section className="space-y-8" id="pricing">
+    <section className="clay-anchor-offset space-y-8" id="pricing">
       <div className="text-center">
-        <p className="text-sm font-bold uppercase tracking-[0.24em] text-clay-accent">Pricing</p>
+        <p className="clay-kicker">Pricing</p>
         <h2 className="clay-heading mt-3 text-3xl font-black tracking-tight sm:text-4xl md:text-5xl">
           Flexible plans for every outreach stage.
         </h2>
@@ -36,7 +36,7 @@ export default function Pricing() {
         {plans.map((plan) => (
           <article
             key={plan.name}
-            className={`relative clay-card clay-card-hover p-8 ${plan.popular ? "md:scale-[1.06]" : ""}`}
+            className={`relative clay-card clay-card-hover p-8 ${plan.popular ? "ring-2 ring-[#7c3aed]/20 md:scale-[1.06]" : ""}`}
           >
             {plan.popular && (
               <span className="absolute -top-4 left-1/2 -translate-x-1/2 rounded-full bg-gradient-to-br from-[#A78BFA] to-[#7C3AED] px-4 py-1 text-xs font-black uppercase tracking-widest text-white shadow-clayButton">
@@ -66,7 +66,10 @@ export default function Pricing() {
           </article>
         ))}
       </div>
+
+      <p className="text-center text-sm font-bold text-clay-muted">
+        Annual plans available with 2 months free for early teams.
+      </p>
     </section>
   );
 }
-
